@@ -2,6 +2,9 @@ return {
   {
     "sindrets/diffview.nvim",
     opts = {
+      file_panel = {
+        listing_style = "list",
+      },
       hooks = {
         diff_buf_win_enter = function(bufnr, winid, ctx)
           -- Highlight 'DiffChange' as 'DiffDelete' on the left, and 'DiffAdd' on

@@ -2,6 +2,9 @@ return {
   {
     "folke/snacks.nvim",
     opts = {
+      bigfile = {
+        size = 25 * 1000 * 1000
+      },
       explorer = {
         enabled = false,
       },
@@ -14,7 +17,7 @@ return {
         sections = {
           {
             title = "Branch",
-            cmd = "git branch --show-current 2>/dev/null",
+            cmd = "git branch --show-current 2>/dev/null || true",
             height = 1,
             section = "terminal",
             padding = 1,
@@ -33,7 +36,7 @@ return {
           { section = "startup", pane = 1 },
           {
             title = "Git Status <leader>gs",
-            cmd = 'git status --short 2>/dev/null | awk \'{n=split($NF,a,"/"); print substr($0,1,3) (n>1?a[n-1]"/"a[n]:a[1])}\'',
+            cmd = 'git status --short 2>/dev/null || true | awk \'{n=split($NF,a,"/"); print substr($0,1,3) (n>1?a[n-1]"/"a[n]:a[1])}\'',
             height = 5,
             section = "terminal",
             padding = 0,
@@ -43,7 +46,7 @@ return {
           },
           {
             title = "PR Status <leader>gp",
-            cmd = "gh pr status 2>/dev/null",
+            cmd = "gh pr status 2>/dev/null || true",
             height = 15,
             section = "terminal",
             padding = 1,
@@ -52,7 +55,7 @@ return {
           },
           {
             title = "Git log <leader>gc",
-            cmd = "git log --oneline 2>/dev/null",
+            cmd = "git log --oneline 2>/dev/null || true",
             height = 15,
             section = "terminal",
             padding = 1,
