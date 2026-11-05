@@ -17,7 +17,8 @@ return {
         "stylua",
         "taplo",
         "yaml-language-server",
-        "lemminx"
+        "lemminx",
+        "google-java-format"
       },
     },
   },
